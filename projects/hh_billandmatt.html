@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill and Matt | O-LAP Software</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom right, #e6f2ff, #ffffff);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .lede {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            width: min(960px, 100%);
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+            border: 1px solid #dbeafe;
+            background: #fff;
+        }
+
+        .about-and-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-and-contact-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .gallery figure {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            background: #f8fbff;
+        }
+
+        .gallery figcaption {
+            padding: 1rem 1.25rem 1.25rem;
+            color: #4b5563;
+        }
+
+        footer {
+            background-color: #1f2937;
+            color: #fff;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section svg {
+            margin-right: 0.5rem;
+        }
+
+        .footer-nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .about-and-contact-grid,
+            .feature-grid,
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="/">
+                    <img src="/images/logo.png" height="100%" width="100%" alt="Company Logo" />
+                </a>
+            </div>
+            <div>O-LAP</div>
+            <div style="flex-grow: 1"></div>
+            <div class="nav-links">
+                <a href="/#services">Services</a>
+                <a href="/#work">Our Work</a>
+                <a href="#overview">Overview</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 2.5rem; padding-bottom: 1rem;">
+        <section id="overview">
+            <h1>Bill and Matt</h1>
+            <p class="lede">Automate, communicate and streamline construction projects.</p>
+            <div class="hero-image-wrapper">
+                <img class="hero-image" src="/images/hh_billandmatt/screenshot_01A.png"
+                    alt="Bill and Matt roof schedule with a 3D model and element details">
+            </div>
+            <div class="about-and-contact-grid">
+                <div class="about-and-contact-card">
+                    <h2>Overview</h2>
+                    <p>
+                        Bill and Matt connects construction schedules to the building model. Wall, roof, door,
+                        floor, and lighting schedules sit beside a 3D view, so teams can inspect an element and
+                        its quantities without leaving the project board.
+                    </p>
+                </div>
+                <div class="about-and-contact-card">
+                    <h2>From model to site</h2>
+                    <p>
+                        A Revit add-in syncs linked boards with the model. Each element can open a detail page
+                        with a QR code, dimensions, materials, and updates, which keeps the office schedule and
+                        the site conversation on the same record.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>What the platform covers</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Project schedules</h3>
+                    <p>Structural and architectural wall schedules, plus roof, door, floor, and lighting
+                        schedules, live as boards under the project.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>3D model view</h3>
+                    <p>The selected schedule opens next to a model of the building, with the chosen roof or wall
+                        highlighted in the view.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Element details</h3>
+                    <p>Each item shows function, structural material, usage, width, length, height, and related
+                        quantities such as area and volume.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Revit sync</h3>
+                    <p>The Bill and Matt add-in in Revit lists linked boards and syncs wall, roof, door, and
+                        floor schedules with the model.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>QR element pages</h3>
+                    <p>A scanned code opens the element page with the project address, a detail table, and a
+                        place to post updates.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Mobile schedules</h3>
+                    <p>The same wall schedule is available on a phone, with a model preview and sortable element
+                        details for site use.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Screens</h2>
+            <div class="gallery">
+                <figure>
+                    <img src="/images/hh_billandmatt/img_01.jpg" alt="Bill and Matt wall element page with QR code">
+                    <figcaption>An element page with a QR code, wall details, and a project update thread.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_billandmatt/img_02.jpg" alt="Bill and Matt roof schedule and 3D model">
+                    <figcaption>Roof schedule boards beside the building model and roof quantities.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_billandmatt/img_03.jpg" alt="Bill and Matt Revit add-in syncing linked boards">
+                    <figcaption>The Revit add-in syncing linked wall, roof, door, and floor schedules.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_billandmatt/img_04.jpg" alt="Bill and Matt SIP wall detail page">
+                    <figcaption>A wall detail page with function, material, usage, and dimensions.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_billandmatt/img_05.jpg" alt="Bill and Matt mobile wall schedule">
+                    <figcaption>The structural wall schedule on mobile, with a model preview and element fields.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Location</h3>
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Mumbai, India
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        contact@o-lap.com
+                    </p>
+                </div>
+                <div class="footer-section footer-nav">
+                    <h3>Site Navigation</h3>
+                    <a href="/">Home</a>
+                    <a href="/#work">Our Work</a>
+                    <a href="/#about-and-contact">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 O-LAP Software. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
