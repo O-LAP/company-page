@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidFriday | O-LAP Software</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom right, #e6f2ff, #ffffff);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .lede {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            width: min(960px, 100%);
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+            border: 1px solid #dbeafe;
+            background: #fff;
+        }
+
+        .about-and-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-and-contact-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .gallery figure {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            background: #f8fbff;
+        }
+
+        .gallery figcaption {
+            padding: 1rem 1.25rem 1.25rem;
+            color: #4b5563;
+        }
+
+        footer {
+            background-color: #1f2937;
+            color: #fff;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section svg {
+            margin-right: 0.5rem;
+        }
+
+        .footer-nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .about-and-contact-grid,
+            .feature-grid,
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="/">
+                    <img src="/images/logo.png" height="100%" width="100%" alt="Company Logo" />
+                </a>
+            </div>
+            <div>O-LAP</div>
+            <div style="flex-grow: 1"></div>
+            <div class="nav-links">
+                <a href="/#services">Services</a>
+                <a href="/#work">Our Work</a>
+                <a href="#overview">Overview</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 2.5rem; padding-bottom: 1rem;">
+        <section id="overview">
+            <h1>BidFriday</h1>
+            <p class="lede">Simplify and automate the bidding process for your projects.</p>
+            <div class="hero-image-wrapper">
+                <img class="hero-image" src="/images/hh_bidfriday/screenshot_01A.png"
+                    alt="BidFriday quote sheet with line items, quantities, and totals">
+            </div>
+            <div class="about-and-contact-grid">
+                <div class="about-and-contact-card">
+                    <h2>Overview</h2>
+                    <p>
+                        BidFriday turns a project bill of quantities into a shared bidding workspace. Owners publish
+                        items, quantities, and reference rates. Bidders fill in quotes, and the totals update as
+                        the sheet changes.
+                    </p>
+                </div>
+                <div class="about-and-contact-card">
+                    <h2>From board to bid</h2>
+                    <p>
+                        The same items live on a monday.com-style board, grouped by trade, with specs, people,
+                        sample images, and attachments. A sync step keeps the bid sheet aligned with the board
+                        the team already works in.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>What the platform covers</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Quote sheets</h3>
+                    <p>Each line shows quantity, unit, reference rate, the bidder’s quote, and a running total,
+                        with a project description at the top of the sheet.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Live quantity updates</h3>
+                    <p>When a quantity changes, the line is marked and the previous value stays visible, so bidders
+                        can revise without losing the history of the request.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Bid comparison</h3>
+                    <p>Owners see bid count, minimum, maximum, and average next to each item, including an option
+                        to include stale bids.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Submit a bid</h3>
+                    <p>Bidders search the list, review rates, and submit one total for the package instead of
+                        sending a spreadsheet by email.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Board of items</h3>
+                    <p>Items, bids, and settings sit on one board. Guests and subscribers can follow the request
+                        without opening a separate tool.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Specs and samples</h3>
+                    <p>Groups such as furniture and flooring carry specifications, people, sample images, and
+                        file attachments for every line.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Screens</h2>
+            <div class="gallery">
+                <figure>
+                    <img src="/images/hh_bidfriday/img_01.jpg" alt="BidFriday item list with quotes and totals">
+                    <figcaption>A published request with quantities, reference rates, quotes, and line totals.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_bidfriday/img_02.jpg" alt="BidFriday bids board with min, max, and average">
+                    <figcaption>The bids view compares count, minimum, maximum, and average for each item.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_bidfriday/img_03.jpg" alt="BidFriday quantity update on a quote sheet">
+                    <figcaption>Updated quantities are flagged on the quote sheet so bidders can respond.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_bidfriday/img_04.jpg" alt="BidFriday submit bid summary">
+                    <figcaption>A searchable summary with units, rates, a package total, and submit bid.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_bidfriday/img_05.jpg" alt="BidFriday item board with specs and samples">
+                    <figcaption>Items grouped by trade, with specs, people, sample images, and attachments.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Location</h3>
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Mumbai, India
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        contact@o-lap.com
+                    </p>
+                </div>
+                <div class="footer-section footer-nav">
+                    <h3>Site Navigation</h3>
+                    <a href="/">Home</a>
+                    <a href="/#work">Our Work</a>
+                    <a href="/#about-and-contact">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 O-LAP Software. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

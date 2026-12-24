@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyrall | O-LAP Software</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom right, #e6f2ff, #ffffff);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .lede {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image {
+            width: min(960px, 100%);
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+            border: 1px solid #dbeafe;
+            background: #fff;
+        }
+
+        .about-and-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-and-contact-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .gallery figure {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            background: #f8fbff;
+        }
+
+        .gallery figcaption {
+            padding: 1rem 1.25rem 1.25rem;
+            color: #4b5563;
+        }
+
+        footer {
+            background-color: #1f2937;
+            color: #fff;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section svg {
+            margin-right: 0.5rem;
+        }
+
+        .footer-nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .about-and-contact-grid,
+            .feature-grid,
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="/">
+                    <img src="/images/logo.png" height="100%" width="100%" alt="Company Logo" />
+                </a>
+            </div>
+            <div>O-LAP</div>
+            <div style="flex-grow: 1"></div>
+            <div class="nav-links">
+                <a href="/#services">Services</a>
+                <a href="/#work">Our Work</a>
+                <a href="#overview">Overview</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 2.5rem; padding-bottom: 1rem;">
+        <section id="overview">
+            <h1>Vyrall</h1>
+            <p class="lede">A beautifully crafted platform for the influencer gig economy.</p>
+            <div class="hero-image-wrapper">
+                <img class="hero-image" src="/images/hh_vyrall/screenshot_01A.jpg"
+                    alt="Vyrall feed with campaigns, account balance, and rising campaigns">
+            </div>
+            <div class="about-and-contact-grid">
+                <div class="about-and-contact-card">
+                    <h2>Overview</h2>
+                    <p>
+                        Vyrall brings brands and creators onto one workspace for the influencer gig economy.
+                        Campaigns, creative assets, audience targeting, and payouts live side by side, so teams
+                        can launch work and follow it through to earnings.
+                    </p>
+                </div>
+                <div class="about-and-contact-card">
+                    <h2>Built for both sides</h2>
+                    <p>
+                        Brands set a bounty, a hit goal, and a target profile. Creators browse rising campaigns,
+                        share work, and watch earnings land in a wallet they can withdraw from. Organizations
+                        keep users, campaigns, and accounts in one place.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>What the platform covers</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Campaign workspace</h3>
+                    <p>Each campaign holds its brief, dates, bounty, hit count, and member list, with an activity
+                        feed for posts and updates.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Budget and hits</h3>
+                    <p>Set a total budget and a hits goal, and see the approximate price per hit before the
+                        campaign goes live.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Target profile</h3>
+                    <p>A world map shows where a campaign is reaching, so teams can check that the audience
+                        matches the brief.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Creator feed</h3>
+                    <p>A personal feed mixes campaign updates with creative files, search, and a rising-campaigns
+                        board of current opportunities.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Wallet and earnings</h3>
+                    <p>Account balance, deposits, withdrawals, and campaign earnings charts keep payouts visible
+                        for every contributor.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Organizations</h3>
+                    <p>Teams manage several organizations, compare campaign performance, and pay out through a
+                        connected account.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Screens</h2>
+            <div class="gallery">
+                <figure>
+                    <img src="/images/hh_vyrall/img_01.jpg" alt="Vyrall campaign page for Where Are You Going?">
+                    <figcaption>A campaign brief with dates, bounty, hits, members, and a target-profile map.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_vyrall/img_02.jpg" alt="Vyrall campaign budget dialog">
+                    <figcaption>Campaign budget with a total, a hits goal, and an approximate price per hit.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_vyrall/img_03.jpg" alt="Vyrall feed and rising campaigns">
+                    <figcaption>The creator feed, wallet balance, creative files, and rising campaigns.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_vyrall/img_04.jpg" alt="Vyrall earnings and high performers">
+                    <figcaption>Earnings over time, high-performing creatives, and withdraw or deposit actions.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="/images/hh_vyrall/img_05.jpg" alt="Vyrall organizations dashboard">
+                    <figcaption>Organizations with campaign performance, payout accounts, and top earners.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Location</h3>
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Mumbai, India
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        contact@o-lap.com
+                    </p>
+                </div>
+                <div class="footer-section footer-nav">
+                    <h3>Site Navigation</h3>
+                    <a href="/">Home</a>
+                    <a href="/#work">Our Work</a>
+                    <a href="/#about-and-contact">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 O-LAP Software. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
