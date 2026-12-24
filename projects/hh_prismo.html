@@ -343,6 +343,49 @@
             margin-bottom: 0.5rem;
         }
 
+        .gallery-details {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1rem 1.25rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-details summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-grid figure {
+            margin: 0;
+            background-color: #f8fbff;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            display: block;
+            background: #fff;
+        }
+
+        .gallery-grid figcaption {
+            padding: 0.6rem 0.75rem 0.75rem;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
 
         form {
             display: grid;
@@ -467,6 +510,10 @@
                 grid-template-columns: repeat(2, 1fr);
             }
 
+            .gallery-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
             .footer-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
@@ -484,6 +531,10 @@
             .who-uses-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
+
+            .gallery-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
         }
     </style>
 </head>
@@ -500,6 +551,7 @@
                 <a href="#overview">Overview</a>
                 <a href="#why-prismo">Why Prismo</a>
                 <a href="#technical-specifications">Technical Specs</a>
+                <a href="#gallery">Gallery</a>
                 <a href="#request-demo">Request Demo</a>
             </div>
             <button class="menu-toggle">☰</button>
@@ -515,19 +567,17 @@
 
         <section>
             <div class="hero-image-wrapper">
-                <img class="hero-image"
-                    src="/images/hh_prismo/prismo-mockup-preview.jpg"
-                    alt="Prismo mockup" />
+                <img class="hero-image" src="/images/hh_prismo/prismo-mockup-preview.jpg" alt="Prismo mockup" />
             </div>
             <details class="hero-video-details">
                 <summary>
-                  Watch Demo Video
+                    Watch Demo Video
                 </summary>
                 <div class="hero-video-content">
-                  <video class="hero-video" controls preload="metadata">
-                      <source src="/images/hh_prismo/prismo-demo-video.mp4" type="video/mp4">
-                      Your browser does not support the video tag.
-                  </video>
+                    <video class="hero-video" controls preload="metadata">
+                        <source src="/images/hh_prismo/prismo-demo-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
                 </div>
             </details>
         </section>
@@ -690,6 +740,82 @@
             </div>
         </section>
 
+        <section id="gallery">
+            <h2>Sample Gallery</h2>
+            <details class="gallery-details">
+                <summary>Sample artwork</summary>
+                <div class="gallery-grid">
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_01.jpg" alt="DESIGN_01 palm leaf artwork">
+                        <figcaption>DESIGN_01</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_02_A.jpg"
+                            alt="DESIGN_02_A palm leaf artwork">
+                        <figcaption>DESIGN_02_A</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_04.jpg" alt="DESIGN_04 mushroom artwork">
+                        <figcaption>DESIGN_04</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_04_puro.jpg"
+                            alt="DESIGN_04_puro mushroom artwork">
+                        <figcaption>DESIGN_04_puro</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_04_sample2.jpg"
+                            alt="DESIGN_04_sample2 mushroom artwork">
+                        <figcaption>DESIGN_04_sample2</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_04_sample3.jpg"
+                            alt="DESIGN_04_sample3 mushroom artwork">
+                        <figcaption>DESIGN_04_sample3</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_08.jpg" alt="DESIGN_08 patchwork artwork">
+                        <figcaption>DESIGN_08</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_14.jpg" alt="DESIGN_14 floral vine artwork">
+                        <figcaption>DESIGN_14</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_15.jpg" alt="DESIGN_15 swirl artwork">
+                        <figcaption>DESIGN_15</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_31.jpg" alt="DESIGN_31 line artwork">
+                        <figcaption>DESIGN_31</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_32.jpg" alt="DESIGN_32 botanical artwork">
+                        <figcaption>DESIGN_32</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artwork/DESIGN_33.jpg" alt="DESIGN_33 plaid artwork">
+                        <figcaption>DESIGN_33</figcaption>
+                    </figure>
+                </div>
+            </details>
+            <details class="gallery-details">
+                <summary>Sample artboards</summary>
+                <div class="gallery-grid">
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artboards/image_ref_frock.png"
+                            alt="Frock artboard template">
+                        <figcaption>Frock</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/images/hh_prismo/samples/artboards/image_ref_bedsheet-set-4-pillows-2-cushions_fronttilt.png"
+                            alt="Bedsheet set artboard template">
+                        <figcaption>Bedsheet set</figcaption>
+                    </figure>
+                </div>
+            </details>
+        </section>
+
         <section id="request-demo">
             <h2>Request a Demo</h2>
             <p>See how Prismo can streamline your merchandising, sampling, and product visualization workflows.</p>
@@ -729,6 +855,7 @@
                     <a href="#overview">Overview</a>
                     <a href="#why-prismo">Why Prismo</a>
                     <a href="#technical-specifications">Technical Specs</a>
+                    <a href="#gallery">Gallery</a>
                     <a href="#request-demo">Request Demo</a>
                 </div>
             </div>
