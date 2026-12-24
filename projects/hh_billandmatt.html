@@ -176,6 +176,22 @@
             color: #4b5563;
         }
 
+        .video-embed {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .video-embed iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+        }
+
         footer {
             background-color: #1f2937;
             color: #fff;
@@ -259,6 +275,7 @@
                 <a href="/#work">Our Work</a>
                 <a href="#overview">Overview</a>
                 <a href="#gallery">Gallery</a>
+                <a href="#videos">Videos</a>
             </div>
             <button class="menu-toggle">☰</button>
         </div>
@@ -353,6 +370,15 @@
                     <figcaption>The structural wall schedule on mobile, with a model preview and element fields.
                     </figcaption>
                 </figure>
+            </div>
+        </section>
+
+        <section id="videos">
+            <h2>Videos</h2>
+            <div class="video-embed">
+                <iframe src="https://www.youtube.com/embed/vjLZtDpAMRA" title="Bill and Matt video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
         </section>
     </main>
